@@ -29,22 +29,21 @@
   <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
 
   <!-- Template Main CSS File -->
-  <link href="assets/css/style.css?v=19" rel="stylesheet">
+  <link href="assets/css/style.css?v=21" rel="stylesheet">
 
 
 </head>
 
 <body>
 
-  <!-- Hanging Light Bulb Theme Switcher -->
-  <div class="bulb-switcher" id="bulb-switcher" title="Toggle Theme">
-    <div class="bulb-wire"></div>
-    <div class="bulb-wrap" id="bulb-wrap">
-      <img class="bulb-img" id="bulb-img" src="assets/img/bulb-on.svg" alt="Toggle theme" width="44" height="72">
-      <div class="bulb-chain" id="bulb-chain">
-        <span class="c-link"></span>
-        <span class="c-link"></span>
-        <span class="c-ball"></span>
+  <!-- Apple-Style Modern Hanging Bulb -->
+  <div class="modern-bulb-switcher" id="bulb-switcher" title="Toggle Theme">
+    <div class="modern-wire"></div>
+    <div class="modern-bulb-wrap" id="bulb-wrap">
+      <div class="modern-bulb" id="bulb-element"></div>
+      <div class="modern-pull-cord" id="bulb-chain">
+        <div class="cord-line"></div>
+        <div class="cord-handle"></div>
       </div>
     </div>
   </div>
@@ -634,36 +633,26 @@
     });
   </script>
 
-  <!-- Hanging Bulb Theme Switcher Script -->
+  <!-- Apple-Style Modern Hanging Bulb Script -->
   <script>
     (function () {
       const bulbWrap = document.getElementById('bulb-wrap');
       const bulbChain = document.getElementById('bulb-chain');
+      const bulbElement = document.getElementById('bulb-element');
       const root = document.documentElement;
 
-      /* ---- State ---- */
       let currentTheme = localStorage.getItem('theme') || 'light';
       let idleTimer;
 
-      /* ---- Apply theme visuals ---- */
-      function applyTheme(theme, animate) {
+      function applyTheme(theme) {
         root.setAttribute('data-theme', theme);
-        const bulbImg = document.getElementById('bulb-img');
-
         if (theme === 'dark') {
-          bulbImg.src = 'assets/img/bulb-off.svg';
-          bulbImg.classList.remove('bulb-glow');
+          bulbElement.classList.remove('bulb-glow');
         } else {
-          bulbImg.src = 'assets/img/bulb-on.svg';
-          bulbImg.classList.add('bulb-glow');
-          if (animate) {
-            bulbWrap.classList.add('bulb-flicker');
-            setTimeout(() => bulbWrap.classList.remove('bulb-flicker'), 700);
-          }
+          bulbElement.classList.add('bulb-glow');
         }
       }
 
-      /* ---- Swing animation ---- */
       function swing(deg, dur, cb) {
         bulbWrap.style.transition = `transform ${dur}ms cubic-bezier(.36,.07,.19,.97)`;
         bulbWrap.style.transform = `rotate(${deg}deg)`;
@@ -673,25 +662,22 @@
         }, dur);
       }
 
-      /* ---- Chain pull visual ---- */
       function pullChain() {
         bulbChain.classList.add('chain-pulled');
-        setTimeout(() => bulbChain.classList.remove('chain-pulled'), 400);
+        setTimeout(() => bulbChain.classList.remove('chain-pulled'), 300);
       }
 
-      /* ---- Toggle ---- */
       function toggle() {
         currentTheme = currentTheme === 'light' ? 'dark' : 'light';
         localStorage.setItem('theme', currentTheme);
         pullChain();
-        swing(18, 220, () => {
-          applyTheme(currentTheme, true);
-          swing(-10, 180, () => swing(5, 140));
+        swing(15, 250, () => {
+          applyTheme(currentTheme);
+          swing(-8, 200, () => swing(4, 150));
         });
         resetIdle();
       }
 
-      /* ---- Idle pendulum ---- */
       function startIdle() {
         bulbWrap.classList.add('bulb-idle');
       }
@@ -701,14 +687,12 @@
         idleTimer = setTimeout(startIdle, 25000);
       }
 
-      /* ---- Hover feedback ---- */
       const switcher = document.getElementById('bulb-switcher');
       switcher.addEventListener('mouseenter', () => bulbWrap.classList.add('bulb-hover'));
       switcher.addEventListener('mouseleave', () => bulbWrap.classList.remove('bulb-hover'));
       switcher.addEventListener('click', toggle);
 
-      /* ---- Init ---- */
-      applyTheme(currentTheme, false);
+      applyTheme(currentTheme);
       resetIdle();
     })();
   </script>
