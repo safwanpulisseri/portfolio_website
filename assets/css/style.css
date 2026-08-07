@@ -1,33 +1,35 @@
 
 
 :root {
-  --bg-dark: linear-gradient(to bottom right, #f6f8fd, #f1f5f9, #e0e7ff, #fae8ff);
-  --bg-darker: rgba(255, 255, 255, 0.4);
-  --text-main: #0f172a;
-  --text-muted: #64748b;
-  --accent-primary: #2563eb;
-  --accent-secondary: #3b82f6;
+  /* Apple Light Mode Palette */
+  --bg-dark: #f5f5f7; /* Apple's signature light background */
+  --bg-darker: #ffffff; /* Elevated white surfaces */
+  --text-main: #1d1d1f; /* Apple's primary dark text */
+  --text-muted: #86868b; /* Apple's muted text */
+  --accent-primary: #0066cc; /* Apple's system blue */
+  --accent-secondary: #007aff; 
   --glass-bg: rgba(255, 255, 255, 0.7);
-  --glass-bg-sidebar: rgba(255, 255, 255, 0.75);
+  --glass-bg-sidebar: rgba(245, 245, 247, 0.75);
   --glass-border: rgba(255, 255, 255, 0.5);
-  --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.04);
 }
 
 [data-theme="dark"] {
-  --bg-dark: #0f172a;
-  --bg-darker: #020617;
-  --text-main: #f8fafc;
-  --text-muted: #94a3b8;
-  --accent-primary: #3b82f6;
-  --accent-secondary: #8b5cf6;
-  --glass-bg: rgba(255, 255, 255, 0.03);
-  --glass-bg-sidebar: rgba(15, 23, 42, 0.75);
+  /* Apple Dark Mode Palette */
+  --bg-dark: #000000; /* Apple's signature OLED black */
+  --bg-darker: #1c1c1e; /* Apple's elevated dark gray */
+  --text-main: #f5f5f7; /* Apple's off-white text */
+  --text-muted: #86868b; /* Apple's muted text */
+  --accent-primary: #0a84ff; /* Apple's dark mode blue */
+  --accent-secondary: #5e5ce6;
+  --glass-bg: rgba(28, 28, 30, 0.5);
+  --glass-bg-sidebar: rgba(0, 0, 0, 0.75);
   --glass-border: rgba(255, 255, 255, 0.08);
   --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
 }
 
 body {
-  font-family: "Inter", sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
   color: var(--text-main);
   background: var(--bg-dark);
   background-attachment: fixed;
@@ -50,7 +52,7 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: "Outfit", sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro", "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
   color: var(--text-main);
 }
 
@@ -120,7 +122,7 @@ h6 {
   font-weight: 600;
   -moz-text-align-last: center;
   text-align-last: center;
-  font-family: "Poppins", sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro", "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
 #header .profile h1 a,
@@ -305,7 +307,7 @@ h6 {
   color: #e2e8f0;
   margin-bottom: 50px;
   font-size: 26px;
-  font-family: "Inter", sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
 #hero p span {
@@ -464,7 +466,7 @@ section {
 .facts .count-box p {
   padding: 15px 0 0 0;
   margin: 0 0 0 60px;
-  font-family: "Outfit", sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
   font-size: 14px;
   color: var(--text-muted);
 }
@@ -475,7 +477,7 @@ section {
   margin-top: 20px;
   color: #122f57;
   font-size: 15px;
-  font-family: "Poppins", sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
   transition: ease-in-out 0.3s;
 }
 
@@ -499,7 +501,7 @@ section {
   text-transform: uppercase;
   display: block;
   font-weight: 600;
-  font-family: "Poppins", sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
   color: #050d18;
 }
 
@@ -555,7 +557,7 @@ section {
   font-size: 20px;
   font-weight: 700;
   text-transform: uppercase;
-  font-family: "Outfit", sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro", "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
   color: var(--accent-primary);
   margin-bottom: 10px;
 }
