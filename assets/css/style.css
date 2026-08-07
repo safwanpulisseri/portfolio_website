@@ -1210,36 +1210,118 @@ section {
   color: var(--text-main);
 }
 
-/* Theme Switcher Button */
-.theme-switcher {
+/* ================================================================
+   Hanging Light Bulb Theme Switcher
+================================================================ */
+.bulb-switcher {
   position: fixed;
-  top: 15px;
-  right: 15px;
-  z-index: 9999;
-}
-.theme-switcher button {
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  color: var(--text-main);
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  cursor: pointer;
+  top: 0;
+  right: 20px;
+  z-index: 10000;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
   align-items: center;
-  font-size: 24px;
-  transition: all 0.3s ease;
-  box-shadow: var(--glass-shadow);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
-.theme-switcher button:hover {
-  transform: scale(1.1);
-  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-  color: #fff;
-  border-color: transparent;
+
+/* Wire */
+.bulb-wire {
+  width: 2px;
+  height: 28px;
+  background: linear-gradient(to bottom, #666, #aaa);
+  border-radius: 1px;
+  flex-shrink: 0;
 }
+
+/* Swing group */
+.bulb-wrap {
+  transform-origin: top center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  will-change: transform;
+}
+
+/* Bulb image */
+.bulb-img {
+  width: 44px;
+  height: 72px;
+  display: block;
+  transition: filter 0.5s ease;
+  filter: drop-shadow(0 0 6px rgba(255, 200, 50, 0.8))
+          drop-shadow(0 0 18px rgba(255, 180, 30, 0.5));
+}
+
+/* Extra glow when lit */
+.bulb-img.bulb-glow {
+  filter: drop-shadow(0 0 8px rgba(255, 220, 50, 1))
+          drop-shadow(0 0 22px rgba(255, 190, 30, 0.7))
+          drop-shadow(0 0 40px rgba(255, 160, 10, 0.35));
+}
+
+/* Dark mode — no glow */
+.bulb-img:not(.bulb-glow) {
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.25));
+}
+
+/* Pull chain */
+.bulb-chain {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 2px;
+  gap: 2px;
+  transition: transform 0.3s ease;
+}
+.c-link {
+  display: block;
+  width: 4px;
+  height: 8px;
+  border: 1.5px solid #aaa;
+  border-radius: 3px;
+}
+.c-ball {
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ddd, #888);
+  margin-top: 1px;
+}
+.chain-pulled { transform: translateY(7px); }
+
+/* Idle pendulum */
+@keyframes pendulum {
+  0%, 100% { transform: rotate(0deg); }
+  25%       { transform: rotate(2.5deg); }
+  75%       { transform: rotate(-2.5deg); }
+}
+.bulb-idle { animation: pendulum 7s ease-in-out infinite; }
+
+/* Hover sway */
+.bulb-hover { transform: rotate(5deg); transition: transform 0.3s ease; }
+
+/* Flicker */
+@keyframes bulbFlicker {
+  0%   { opacity: 1; }
+  10%  { opacity: 0.1; }
+  25%  { opacity: 0.9; }
+  40%  { opacity: 0.15; }
+  60%  { opacity: 1; }
+  80%  { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+.bulb-flicker .bulb-icon { animation: bulbFlicker 0.65s ease; }
+
+/* Responsive */
 @media (max-width: 1199px) {
-  .theme-switcher {
-    right: 70px;
-  }
+  .bulb-switcher { right: 70px; }
+  .bulb-wire     { height: 22px; }
+  .bulb-icon     { font-size: 36px; }
+}
+@media (max-width: 768px) {
+  .bulb-switcher { right: 62px; }
+  .bulb-icon     { font-size: 32px; }
 }

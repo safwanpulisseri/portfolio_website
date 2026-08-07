@@ -34,20 +34,29 @@
   <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
 
   <!-- Template Main CSS File -->
-  <link href="assets/css/style.css" rel="stylesheet">
+  <link href="assets/css/style.css?v=2" rel="stylesheet">
 
-  <link rel="stylesheet" href="form.html">
 
 </head>
 
 <body>
 
-  <!-- Theme Switcher -->
-  <div class="theme-switcher">
-    <button id="theme-toggle" title="Toggle Theme">
-      <i class="bx bx-moon"></i>
-    </button>
+  <!-- Hanging Light Bulb Theme Switcher -->
+  <div class="bulb-switcher" id="bulb-switcher" title="Toggle Theme">
+    <div class="bulb-wire"></div>
+    <div class="bulb-wrap" id="bulb-wrap">
+      <img class="bulb-img" id="bulb-img"
+           src="assets/img/bulb-on.svg"
+           alt="Toggle theme"
+           width="44" height="72">
+      <div class="bulb-chain" id="bulb-chain">
+        <span class="c-link"></span>
+        <span class="c-link"></span>
+        <span class="c-ball"></span>
+      </div>
+    </div>
   </div>
+
 
   <!-- ======= Mobile nav toggle button ======= -->
   <i class="bi bi-list mobile-nav-toggle d-xl-none"></i>
@@ -619,35 +628,83 @@
     });
   </script>
 
-  <!-- Theme Switcher Script -->
+  <!-- Hanging Bulb Theme Switcher Script -->
   <script>
-    const themeToggle = document.getElementById('theme-toggle');
-    const themeIcon = themeToggle.querySelector('i');
+    (function () {
+      const bulbWrap   = document.getElementById('bulb-wrap');
+      const bulbChain  = document.getElementById('bulb-chain');
+      const root       = document.documentElement;
 
-    // Check saved theme or default to light
-    const savedTheme = localStorage.getItem('theme');
-    let currentTheme = savedTheme || 'light';
+      /* ---- State ---- */
+      let currentTheme = localStorage.getItem('theme') || 'light';
+      let idleTimer;
 
-    function applyTheme(theme) {
-      if (theme === 'dark') {
-        document.documentElement.setAttribute('data-theme', 'dark');
-        themeIcon.className = 'bx bx-sun';
-      } else { // light
-        document.documentElement.setAttribute('data-theme', 'light');
-        themeIcon.className = 'bx bx-moon';
+      /* ---- Apply theme visuals ---- */
+      function applyTheme(theme, animate) {
+        root.setAttribute('data-theme', theme);
+        const bulbImg = document.getElementById('bulb-img');
+
+        if (theme === 'dark') {
+          bulbImg.src = 'assets/img/bulb-off.svg';
+          bulbImg.classList.remove('bulb-glow');
+        } else {
+          bulbImg.src = 'assets/img/bulb-on.svg';
+          bulbImg.classList.add('bulb-glow');
+          if (animate) {
+            bulbWrap.classList.add('bulb-flicker');
+            setTimeout(() => bulbWrap.classList.remove('bulb-flicker'), 700);
+          }
+        }
       }
-    }
 
-    // Initialize theme
-    applyTheme(currentTheme);
+      /* ---- Swing animation ---- */
+      function swing(deg, dur, cb) {
+        bulbWrap.style.transition = `transform ${dur}ms cubic-bezier(.36,.07,.19,.97)`;
+        bulbWrap.style.transform  = `rotate(${deg}deg)`;
+        setTimeout(() => {
+          bulbWrap.style.transform = 'rotate(0deg)';
+          if (cb) setTimeout(cb, dur);
+        }, dur);
+      }
 
-    themeToggle.addEventListener('click', () => {
-      if (currentTheme === 'light') currentTheme = 'dark';
-      else currentTheme = 'light';
+      /* ---- Chain pull visual ---- */
+      function pullChain() {
+        bulbChain.classList.add('chain-pulled');
+        setTimeout(() => bulbChain.classList.remove('chain-pulled'), 400);
+      }
 
-      localStorage.setItem('theme', currentTheme);
-      applyTheme(currentTheme);
-    });
+      /* ---- Toggle ---- */
+      function toggle() {
+        currentTheme = currentTheme === 'light' ? 'dark' : 'light';
+        localStorage.setItem('theme', currentTheme);
+        pullChain();
+        swing(18, 220, () => {
+          applyTheme(currentTheme, true);
+          swing(-10, 180, () => swing(5, 140));
+        });
+        resetIdle();
+      }
+
+      /* ---- Idle pendulum ---- */
+      function startIdle() {
+        bulbWrap.classList.add('bulb-idle');
+      }
+      function resetIdle() {
+        bulbWrap.classList.remove('bulb-idle');
+        clearTimeout(idleTimer);
+        idleTimer = setTimeout(startIdle, 25000);
+      }
+
+      /* ---- Hover feedback ---- */
+      const switcher = document.getElementById('bulb-switcher');
+      switcher.addEventListener('mouseenter', () => bulbWrap.classList.add('bulb-hover'));
+      switcher.addEventListener('mouseleave', () => bulbWrap.classList.remove('bulb-hover'));
+      switcher.addEventListener('click', toggle);
+
+      /* ---- Init ---- */
+      applyTheme(currentTheme, false);
+      resetIdle();
+    })();
   </script>
 
 </body>
