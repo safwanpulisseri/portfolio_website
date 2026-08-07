@@ -534,72 +534,32 @@
   <style>
     #snackbar {
       visibility: hidden;
+      opacity: 0;
       min-width: 250px;
       margin-left: -125px;
-      background-color: #333;
+      background: rgba(30, 30, 30, 0.75);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
       color: #fff;
       text-align: center;
-      border-radius: 4px;
-      padding: 16px;
+      border-radius: 24px;
+      padding: 16px 24px;
       position: fixed;
       z-index: 1000;
       left: 50%;
-      bottom: 30px;
-      font-size: 16px;
+      bottom: 0;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      transition: opacity 0.4s ease, bottom 0.4s ease, visibility 0.4s, border-color 0.3s;
     }
 
     #snackbar.show {
       visibility: visible;
-      -webkit-animation: fadein 0.5s, fadeout 0.5s 2.5s;
-      animation: fadein 0.5s, fadeout 0.5s 2.5s;
-    }
-
-    @-webkit-keyframes fadein {
-      from {
-        bottom: 0;
-        opacity: 0;
-      }
-
-      to {
-        bottom: 30px;
-        opacity: 1;
-      }
-    }
-
-    @keyframes fadein {
-      from {
-        bottom: 0;
-        opacity: 0;
-      }
-
-      to {
-        bottom: 30px;
-        opacity: 1;
-      }
-    }
-
-    @-webkit-keyframes fadeout {
-      from {
-        bottom: 30px;
-        opacity: 1;
-      }
-
-      to {
-        bottom: 0;
-        opacity: 0;
-      }
-    }
-
-    @keyframes fadeout {
-      from {
-        bottom: 30px;
-        opacity: 1;
-      }
-
-      to {
-        bottom: 0;
-        opacity: 0;
-      }
+      opacity: 1;
+      bottom: 30px;
     }
   </style>
   <div id="snackbar">Your message has been sent successfully!</div>
@@ -620,6 +580,18 @@
 
   <!-- AJAX Form Submission Script -->
   <script>
+    function showSnackbar(message, isError = false) {
+      const snackbar = document.getElementById("snackbar");
+      snackbar.innerText = message;
+      if (isError) {
+        snackbar.style.border = "1px solid rgba(255, 59, 48, 0.7)";
+      } else {
+        snackbar.style.border = "1px solid rgba(255, 255, 255, 0.1)";
+      }
+      snackbar.className = "show";
+      setTimeout(function () { snackbar.className = snackbar.className.replace("show", ""); }, 4000);
+    }
+
     document.getElementById('contact-form').addEventListener('submit', function (e) {
       e.preventDefault();
 
@@ -628,6 +600,13 @@
       const button = form.querySelector('button[type="submit"]');
       button.innerHTML = 'Sending...';
       button.disabled = true;
+
+      if (!navigator.onLine) {
+        showSnackbar("No internet connection. Please check your network.", true);
+        button.innerHTML = 'Send Message';
+        button.disabled = false;
+        return;
+      }
 
       fetch(form.action, {
         method: form.method,
@@ -638,14 +617,16 @@
       }).then(response => {
         if (response.ok) {
           form.reset();
-          const snackbar = document.getElementById("snackbar");
-          snackbar.className = "show";
-          setTimeout(function () { snackbar.className = snackbar.className.replace("show", ""); }, 3000);
+          showSnackbar("Your message has been sent successfully!");
         } else {
-          alert("Oops! There was a problem submitting your form.");
+          showSnackbar("Oops! There was a problem submitting your form.", true);
         }
       }).catch(error => {
-        alert("Oops! There was a problem submitting your form.");
+        if (!navigator.onLine) {
+          showSnackbar("No internet connection. Please check your network.", true);
+        } else {
+          showSnackbar("Oops! There was a problem submitting your form.", true);
+        }
       }).finally(() => {
         button.innerHTML = 'Send Message';
         button.disabled = false;
