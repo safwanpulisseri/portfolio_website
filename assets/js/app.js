@@ -140,7 +140,7 @@
   const NAV = [
     ['Home', 'home'],
     ['Mobile App Dev', 0],
-    ['Frontend Web Dev', 1],
+    ['Full-Stack Dev', 1],
     ['POS & Payments', 2],
     ['About & Skills', 'overview'],
     ['Experience', 'about'],
@@ -172,18 +172,24 @@
     setTimeout(() => { snackbar.className = snackbar.className.replace('show', '').trim(); }, 4000);
   }
 
-  /* ---------- Contact Modal (FormSubmit AJAX) ---------- */
-  const modal = $('#modal'), form = $('#contact-form');
+  /* ---------- Contact Modal (FormSubmit AJAX + Email/WhatsApp Fallback) ---------- */
+  const modal = $('#modal'), form = $('#contact-form'), fallback = $('#contactFallback');
   let lastFocus = null, lastInput = 'mouse';
   addEventListener('pointerdown', () => { lastInput = 'mouse'; }, true);
   addEventListener('keydown', e => { if (e.key === 'Tab' || e.key === 'Enter' || e.key === ' ' || e.key.startsWith('Arrow')) lastInput = 'key'; }, true);
+  function showFormView() {
+    if (form) form.hidden = false;
+    if (fallback) fallback.hidden = true;
+  }
   function openModal() {
     lastFocus = document.activeElement;
+    showFormView();
     openLayer(modal, closeModal);
     setTimeout(() => $('#name')?.focus({ preventScroll: true }), 140);
   }
   function closeModal() {
     closeLayer(modal, () => {
+      showFormView();
       if (lastInput === 'key') lastFocus?.focus?.({ preventScroll: true });
       else document.activeElement?.blur?.();
     });
@@ -192,10 +198,36 @@
   $('#mPanel').addEventListener('click', e => e.stopPropagation());
   $('#mClose').addEventListener('click', closeModal);
 
+  function showContactFallback(fields) {
+    const subject = `Portfolio Enquiry from ${fields.name} (${fields.country})`;
+    const body = `Name: ${fields.name}\nEmail: ${fields.email}\nCountry: ${fields.country}\n\nMessage:\n${fields.message}`;
+    const mailHref = `mailto:safwanpulisseri123@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const waHref = `https://wa.me/917902337447?text=${encodeURIComponent(body)}`;
+    if ($('#fallbackPreview')) $('#fallbackPreview').textContent = body;
+    if ($('#fallbackMail')) $('#fallbackMail').href = mailHref;
+    if ($('#fallbackWa')) $('#fallbackWa').href = waHref;
+    if (form) form.hidden = true;
+    if (fallback) fallback.hidden = false;
+    showSnackbar('Server busy — please send via Email or WhatsApp below.');
+  }
+
+  $('#fallbackCopy')?.addEventListener('click', () => {
+    const text = $('#fallbackPreview')?.textContent || '';
+    navigator.clipboard?.writeText(text).then(() => showSnackbar('Message copied!')).catch(() => { });
+  });
+  $('#fallbackBack')?.addEventListener('click', showFormView);
+
   if (form) {
-    form.addEventListener('submit', e => {
+    form.addEventListener('submit', async e => {
       e.preventDefault();
-      const data = new FormData(form);
+      const formData = new FormData(form);
+      formData.set('access_key', '8b31ae52-e975-4289-9bf0-5036719b79b5');
+      const fields = {
+        name: (formData.get('name') || '').toString().trim(),
+        email: (formData.get('email') || '').toString().trim(),
+        country: (formData.get('country') || '').toString().trim(),
+        message: (formData.get('message') || '').toString().trim()
+      };
       const btn = $('#contactSubmit');
       const lbl = $('#contactSubmitLbl');
       lbl.textContent = 'Sending...';
@@ -208,24 +240,29 @@
         return;
       }
 
-      fetch(form.action, {
-        method: form.method,
-        body: data,
-        headers: { 'Accept': 'application/json' }
-      }).then(response => {
-        if (response.ok) {
+      try {
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          body: formData
+        });
+        const data = await response.json().catch(() => ({}));
+        if (response.ok && data.success) {
           form.reset();
           showSnackbar('Your message has been sent successfully!');
           setTimeout(closeModal, 600);
         } else {
-          showSnackbar('Oops! There was a problem submitting your form.', true);
+          showSnackbar(data.message ? `Error: ${data.message}` : 'Oops! There was a problem submitting your form.', true);
         }
-      }).catch(() => {
-        showSnackbar(navigator.onLine ? 'Oops! There was a problem submitting your form.' : 'No internet connection. Please check your network.', true);
-      }).finally(() => {
+      } catch (err) {
+        if (!navigator.onLine) {
+          showSnackbar('No internet connection. Please check your network.', true);
+        } else {
+          showContactFallback(fields);
+        }
+      } finally {
         lbl.textContent = 'Send Message';
         btn.disabled = false;
-      });
+      }
     });
   }
 
@@ -246,7 +283,7 @@
 
   /* ---------- Flip Calendar (Roles) ---------- */
   (function flipCalendar() {
-    const SKILLS = ['Flutter Developer', 'Frontend Developer', 'React Developer'];
+    const SKILLS = ['Mobile App Developer', 'Full-Stack Developer', 'Software Developer'];
     const HOLD = 1800, FLIP = 1250;
     const cal = $('#cal');
     if (!cal) return;
@@ -425,7 +462,7 @@
     if (m === 'dark') root.dataset.mode = 'dark'; else delete root.dataset.mode;
     themeMeta?.setAttribute('content', m === 'dark' ? '#1A1818' : '#EEEAE6');
     $('#cordHit')?.setAttribute('aria-checked', String(m === 'dark'));
-    try { localStorage.setItem(MODE_KEY, m); } catch (e) {}
+    try { localStorage.setItem(MODE_KEY, m); } catch (e) { }
   }
   setMode(getMode(), false);
   const toggleMode = () => setMode(getMode() === 'dark' ? 'light' : 'dark');
@@ -483,7 +520,7 @@
         extV += (-K * ext - C * extV) * dt;
         ext += extV * dt;
       }
-      if (ext > EXT_MAX * .8 && armed && live) { armed = false; toggleMode(); try { navigator.vibrate?.(12); } catch (e) {} }
+      if (ext > EXT_MAX * .8 && armed && live) { armed = false; toggleMode(); try { navigator.vibrate?.(12); } catch (e) { } }
       if (ext < EXT_MAX * .22) armed = true;
 
       const a = pts[0];
@@ -579,7 +616,7 @@
     hit.addEventListener('pointerdown', e => {
       if (!dropped) return;
       e.preventDefault();
-      try { hit.setPointerCapture(e.pointerId); } catch (_) {}
+      try { hit.setPointerCapture(e.pointerId); } catch (_) { }
       startDrag(e, N);
     });
     hit.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tug(); } });
@@ -743,12 +780,78 @@
     requestAnimationFrame(loop);
   })();
 
-  /* ---------- Interactive Ability Card Modal ---------- */
+  /* ---------- Interactive Ability Card Modal (with 1-shot GIF playback) ---------- */
   (() => {
     const layer = $('#holo'), open = $('#holoOpen'), fig = $('#fig'), hc = $('#hc');
+    const hcWin = $('#hcWin'), hcImg = $('#hcImg'), hcCanvas = $('#hcCanvas');
     if (!layer || !open || !hc) return;
     let back = null, isOpen = false, held = false, tx = 0, ty = 0, cx = 0, cy = 0, loop = 0, t0 = 0;
+    let gifTimer = 0, gifBlobUrl = null, cachedGif = null;
     const RX = 11, RY = 14, clamp = v => Math.max(-1, Math.min(1, v));
+
+    function makeOneShotGif(buf) {
+      const b = new Uint8Array(buf);
+      if (b.length < 14 || b[0] !== 0x47 || b[1] !== 0x49 || b[2] !== 0x46) return null;
+      // Strip NETSCAPE2.0 / ANIMEXTS1.0 loop extension so the browser natively plays 1 pass and stops on the final frame
+      const sig = [0x21, 0xFF, 0x0B];
+      let out = b;
+      for (let i = 13; i <= b.length - 19; i++) {
+        if (b[i] === sig[0] && b[i + 1] === sig[1] && b[i + 2] === sig[2] &&
+          b[i + 14] === 0x03 && b[i + 15] === 0x01 && b[i + 18] === 0x00) {
+          const tag = String.fromCharCode(...b.subarray(i + 3, i + 14));
+          if (tag === 'NETSCAPE2.0' || tag === 'ANIMEXTS1.0') {
+            const patched = new Uint8Array(b.length - 19);
+            patched.set(b.subarray(0, i), 0);
+            patched.set(b.subarray(i + 19), i);
+            out = patched;
+            break;
+          }
+        }
+      }
+      return new Blob([out], { type: 'image/gif' });
+    }
+
+    function resetAvatar() {
+      clearTimeout(gifTimer);
+      if (gifBlobUrl) { URL.revokeObjectURL(gifBlobUrl); gifBlobUrl = null; }
+      if (hcCanvas) hcCanvas.hidden = true;
+      if (hcImg) {
+        hcImg.style.visibility = '';
+        hcImg.src = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+      }
+      hcWin?.classList.remove('play-once');
+    }
+
+    async function loadGifBlob() {
+      if (cachedGif) return cachedGif;
+      const resp = await fetch('assets/gif/safwan_cartoon.gif');
+      if (!resp.ok) return null;
+      const buf = await resp.arrayBuffer();
+      const blob = makeOneShotGif(buf);
+      if (blob) cachedGif = blob;
+      return cachedGif;
+    }
+
+    async function playAvatarOnce() {
+      resetAvatar();
+      if (!hcImg) return;
+      try {
+        const blob = await loadGifBlob();
+        if (blob && isOpen) {
+          gifBlobUrl = URL.createObjectURL(blob);
+          hcImg.src = gifBlobUrl;
+          return;
+        }
+      } catch (e) { }
+      hcImg.src = 'assets/img/safwan_cartoon.jpg';
+      void hcWin?.offsetWidth;
+      hcWin?.classList.add('play-once');
+    }
+
+    // Warm the GIF in the background after intro finishes so opening the card is instant
+    addEventListener('intro:ready', () => {
+      setTimeout(() => { loadGifBlob().catch(() => { }); }, 1200);
+    }, { once: true });
 
     function step(now) {
       const sway = (held || reduced) ? 0 : 1;
@@ -770,6 +873,7 @@
       isOpen = true; back = document.activeElement;
       layer.hidden = false; stopScroll();
       hc.classList.remove('flip', 'live');
+      playAvatarOnce();
       requestAnimationFrame(() => layer.classList.add('on'));
       spin(true);
       setTimeout(() => hc.focus({ preventScroll: true }), 180);
@@ -777,6 +881,7 @@
     function hide() {
       if (!isOpen) return;
       isOpen = false; spin(false); held = false; tx = ty = 0;
+      resetAvatar();
       layer.classList.remove('on');
       setTimeout(() => { layer.hidden = true; }, 360);
       startScroll();
@@ -849,24 +954,24 @@
     const INFO = [
       [
         'Mobile App Development',
-        'Flutter & Dart cross-platform apps',
+        'Android, iOS, React Native & Flutter',
         [
-          'Cross-platform iOS & Android apps',
+          'Android (Kotlin/Java) & iOS (Swift/Xcode)',
+          'React Native & Flutter cross-platform',
           'NFC & hardware device integrations',
-          'Real-time MQTT communication',
-          'BLoC, Riverpod, GetX & Provider',
+          'Real-time MQTT & WebSocket communication',
           'App Store & Google Play launches'
         ]
       ],
       [
-        'Frontend Web Development',
-        'Scalable React.js dashboards & SPAs',
+        'Full-Stack Development',
+        'MERN stack, Node.js, React.js & AI',
         [
+          'Node.js, Express & MongoDB backend APIs',
           'React.js operational admin dashboards',
+          'AI Automations & intelligent workflows',
           'Transaction monitoring & reconciliation',
-          'JavaScript, HTML5 & modern CSS',
-          'Responsive multi-device UI systems',
-          'High-performance progressive loading'
+          'High-performance scalable web systems'
         ]
       ],
       [
@@ -881,14 +986,14 @@
         ]
       ],
       [
-        'About, Projects & Skills',
+        'Projects, Skills & AI',
         '20+ production projects delivered',
         [
           'Xplor App (Metro & South India buses)',
           'Duxbe (ERP GST billing software)',
           'Xplor Ticket Machine (POS System)',
-          'Clean Architecture & MVC patterns',
-          '3+ years production experience'
+          'MERN, Flutter, React Native & AI Automations',
+          'Software engineering since 2021'
         ]
       ]
     ];
@@ -897,7 +1002,7 @@
       {
         label: 'Door 01 · Mobile App Development',
         title: 'Mobile App Development',
-        desc: 'Building performant, cross-platform mobile applications using Flutter and Dart with complex integrations like NFC, MQTT, and production store deployments.',
+        desc: 'Building performant cross-platform and native mobile applications with Flutter, Android, iOS, and React Native — complete with NFC, MQTT, and store launches.',
         cards: [
           {
             no: '01',
@@ -905,7 +1010,7 @@
             title: 'Xplor App',
             sub: 'AI-Powered Mobility · Kochi Metro & Bus Ticketing',
             desc: 'Cross-platform consumer mobility application enabling users to book Kochi Metro train tickets via ONDC and private bus tickets across South India with real-time updates.',
-            tags: ['Flutter', 'Dart', 'ONDC API', 'MQTT', 'iOS & Android'],
+            tags: ['Flutter', 'Android & iOS', 'ONDC API', 'MQTT', 'React Native'],
             links: [
               { label: 'Apple App Store', url: 'https://apps.apple.com/in/app/xplor-ai-powered-mobility/id6740231659' },
               { label: 'Google Play Store', url: 'https://play.google.com/store/apps/details?id=com.xplor.xplor_user' }
@@ -916,8 +1021,8 @@
             tag: 'ERP & Billing App',
             title: 'Duxbe Business',
             sub: 'Hancod Digital · GST Billing & Payments',
-            desc: 'ERP-integrated billing mobile application built with Flutter featuring full GST compliance, Razorpay payment gateway integration, and WebSocket real-time synchronization.',
-            tags: ['Flutter', 'Clean Architecture', 'Razorpay', 'WebSocket', 'GST'],
+            desc: 'ERP-integrated billing mobile application featuring full GST compliance, Razorpay payment gateway integration, and WebSocket real-time synchronization.',
+            tags: ['Flutter', 'Android & iOS', 'Clean Architecture', 'Razorpay', 'WebSocket'],
             links: [
               { label: 'Apple App Store', url: 'https://apps.apple.com/us/app/duxbe-business/id6502827781' },
               { label: 'Google Play Store', url: 'https://play.google.com/store/apps/details?id=com.hancod.duxbe.business' }
@@ -926,26 +1031,26 @@
         ]
       },
       {
-        label: 'Door 02 · Frontend Web Development',
-        title: 'Frontend Web Development',
-        desc: 'Creating scalable, responsive web dashboards and SPAs using React.js, JavaScript, HTML, and CSS for enterprise operational monitoring and reconciliation.',
+        label: 'Door 02 · Full-Stack Development',
+        title: 'Full-Stack Development',
+        desc: 'Designing and engineering complete web platforms with Node.js, Express, MongoDB, React.js (MERN), and AI Automations for enterprise operations.',
         cards: [
           {
             no: '01',
-            tag: 'Enterprise Web Dashboard',
-            title: 'Xplor Operations & Reconciliation Dashboard',
-            sub: 'Xplor Rides Pvt Ltd · React.js',
-            desc: 'React-based admin dashboard built for monitoring live public transport transactions, ticket machine health, ONDC settlement flows, and daily reconciliation.',
-            tags: ['React.js', 'JavaScript', 'REST APIs', 'Analytics UI', 'Responsive'],
+            tag: 'Enterprise Full-Stack Platform',
+            title: 'Xplor Operations & Reconciliation Suite',
+            sub: 'Xplor Rides Pvt Ltd · Node.js & React.js',
+            desc: 'Full-stack operational dashboard and backend integration layer built for monitoring live public transport transactions, ticket machine health, ONDC settlement flows, and daily reconciliation.',
+            tags: ['Node.js', 'React.js', 'MERN Stack', 'REST APIs', 'Analytics UI'],
             links: []
           },
           {
             no: '02',
-            tag: 'Web Architecture',
-            title: 'Performance-First Web Interfaces',
-            sub: 'App Shell & Modern Frontend',
-            desc: 'Designing clean, accessible, SEO-ready web experiences with progressive asset loading, smooth micro-interactions, and maintainable component architecture.',
-            tags: ['HTML5', 'CSS3', 'JavaScript', 'Technical SEO', 'Performance'],
+            tag: 'AI Automations & Backend',
+            title: 'AI Automations & Scalable APIs',
+            sub: 'Node.js · MongoDB · AI Workflows',
+            desc: 'Building automated AI workflows, LLM-powered tooling, backend API services, and responsive web applications focused on reliability and performance.',
+            tags: ['AI Automations', 'Node.js', 'MongoDB', 'Express', 'Technical SEO'],
             links: []
           }
         ]
@@ -969,23 +1074,23 @@
             tag: 'Payment Gateways & FinTech',
             title: 'Secure Payment & Billing Flows',
             sub: 'Razorpay · Stripe · GST Compliance',
-            desc: 'Engineered reliable payment gateways and fintech transaction pipelines across freelance and enterprise mobile applications with strict resilience under low-network conditions.',
+            desc: 'Engineered reliable payment gateways and fintech transaction pipelines across freelance and enterprise software with strict resilience under low-network conditions.',
             tags: ['Razorpay', 'Stripe', 'Local Queueing', 'Background Sync', 'BLoC'],
             links: []
           }
         ]
       },
       {
-        label: 'Door 04 · About, Projects & Skills',
-        title: '20+ Projects & Core Stack',
-        desc: 'Over 3 years of experience building production-grade mobile applications, POS systems, and scalable React web dashboards.',
+        label: 'Door 04 · Projects, Skills & AI',
+        title: '20+ Projects & Full-Stack Stack',
+        desc: 'Software engineering since 2021 across Mobile App Development, Full-Stack MERN/Node.js systems, POS hardware, and AI Automations.',
         cards: [
           {
             no: '20+',
             tag: 'Key Production Releases',
             title: 'Xplor App, Duxbe & POS Suite',
-            sub: 'Mobile, ERP & Public Transport',
-            desc: 'Delivered 20+ production projects spanning Flutter cross-platform consumer apps, dedicated Android POS ticketing hardware, and React enterprise dashboards.',
+            sub: 'Mobile, Full-Stack & Public Transport',
+            desc: 'Delivered 20+ production projects spanning Flutter, Android, iOS, and React Native apps, dedicated POS ticketing hardware, and full-stack enterprise dashboards.',
             tags: ['Xplor App', 'Duxbe', 'Xplor Ticket Machine', 'Fintech Apps'],
             links: [
               { label: 'Xplor (iOS)', url: 'https://apps.apple.com/in/app/xplor-ai-powered-mobility/id6740231659' },
@@ -994,11 +1099,11 @@
           },
           {
             no: '02',
-            tag: 'Technical Stack',
-            title: 'Architecture & Engineering',
-            sub: 'Dart · Flutter · React.js · Java · C',
-            desc: 'Proficient in Dart, JavaScript, Flutter, and React.js. Deep expertise in BLoC, Riverpod, GetX, Provider, Clean Architecture, MVC, Firebase, ONDC APIs, and MQTT.',
-            tags: ['Dart / Flutter', 'JavaScript / React.js', 'BLoC / Riverpod', 'Clean Architecture / MVC', 'Firebase / MQTT', 'Java / C'],
+            tag: 'Full Engineering Stack',
+            title: 'Mobile, Full-Stack & AI Automations',
+            sub: 'Android · iOS · React Native · Flutter · MERN · AI',
+            desc: 'Proficient in Android (Kotlin/Java), iOS (Swift/Xcode), React Native, Flutter (Dart), Node.js, MERN Stack, React.js, AI Automations, Clean Architecture, MVC, Firebase, ONDC APIs, MQTT, and C.',
+            tags: ['Android (Kotlin/Java)', 'iOS (Swift/Xcode)', 'React Native', 'Flutter & Dart', 'MERN / Node.js', 'AI Automations'],
             links: []
           }
         ]
@@ -1427,7 +1532,7 @@
     const bailOut = () => {
       if (introDone) return;
       introDone = true;
-      try { loader.remove(); } catch (e) {}
+      try { loader.remove(); } catch (e) { }
       document.body.classList.add('ready');
       startScroll();
       dispatchEvent(new Event('intro:ready'));
