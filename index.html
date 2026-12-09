@@ -10,21 +10,21 @@
   <meta content="Mobile App Developer, Full-Stack Developer, Software Developer, Flutter, Android, iOS, React Native, MERN Stack, Node.js, React.js, AI Automations, POS system developer, ONDC API integration, Safwan Pulisseri" name="keywords">
   <meta name="author" content="Safwan Pulisseri">
   <meta name="theme-color" content="#EEEAE6">
-  <link rel="canonical" href="https://safwanpulisseri.github.io/portfolio_website/" />
+  <link rel="canonical" href="https://safwanpulisseri.vercel.app/" />
 
   <!-- Open Graph / SMO -->
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://safwanpulisseri.github.io/portfolio_website/">
+  <meta property="og:url" content="https://safwanpulisseri.vercel.app/">
   <meta property="og:title" content="Safwan Pulisseri | Mobile App, Full-Stack &amp; Software Developer">
   <meta property="og:description" content="Mobile App (Flutter, Android, iOS, React Native), Full-Stack (MERN, Node.js, React), AI Automations, offline-first POS systems, and ONDC APIs.">
-  <meta property="og:image" content="https://safwanpulisseri.github.io/portfolio_website/assets/img/safwan_latest.jpeg">
+  <meta property="og:image" content="https://safwanpulisseri.vercel.app/assets/img/safwan_latest.jpeg">
 
   <!-- Twitter Card -->
   <meta property="twitter:card" content="summary_large_image">
-  <meta property="twitter:url" content="https://safwanpulisseri.github.io/portfolio_website/">
+  <meta property="twitter:url" content="https://safwanpulisseri.vercel.app/">
   <meta property="twitter:title" content="Safwan Pulisseri | Mobile App, Full-Stack &amp; Software Developer">
   <meta property="twitter:description" content="Mobile App (Flutter, Android, iOS, React Native), Full-Stack (MERN, Node.js, React), AI Automations, POS systems, and ONDC APIs.">
-  <meta property="twitter:image" content="https://safwanpulisseri.github.io/portfolio_website/assets/img/safwan_latest.jpeg">
+  <meta property="twitter:image" content="https://safwanpulisseri.vercel.app/assets/img/safwan_latest.jpeg">
 
   <!-- Entity SEO / JSON-LD Schema -->
   <script type="application/ld+json">
@@ -32,8 +32,8 @@
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Safwan Pulisseri",
-    "url": "https://safwanpulisseri.github.io/portfolio_website/",
-    "image": "https://safwanpulisseri.github.io/portfolio_website/assets/img/safwan_latest.jpeg",
+    "url": "https://safwanpulisseri.vercel.app/",
+    "image": "https://safwanpulisseri.vercel.app/assets/img/safwan_latest.jpeg",
     "jobTitle": "Software Developer, Mobile App & Full-Stack Developer",
     "worksFor": {
       "@type": "Organization",
@@ -51,7 +51,7 @@
 
   <!-- Security Meta Tags -->
   <meta http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; connect-src 'self' blob: https://api.web3forms.com;">
+    content="default-src 'self'; script-src 'self' 'unsafe-inline' https://embed.tawk.to https://*.tawk.to; style-src 'self' 'unsafe-inline' https://embed.tawk.to https://*.tawk.to https://fonts.googleapis.com; font-src 'self' https://embed.tawk.to https://*.tawk.to https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' https://embed.tawk.to https://*.tawk.to; connect-src 'self' blob: https://api.web3forms.com https://embed.tawk.to https://*.tawk.to wss://*.tawk.to https://tawk.to; frame-src 'self' https://embed.tawk.to https://*.tawk.to https://tawk.to;">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
 
@@ -616,6 +616,41 @@
 
   <!-- App Script -->
   <script src="assets/js/app.js?v=6"></script>
+
+  <!-- Tawk.to Live Chat -->
+  <script type="text/javascript">
+    var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
+    (function () {
+      var vh = window.innerHeight || 800;
+      var desktopY = Math.max(96, Math.min(200, Math.round(vh * 0.22)));
+      var mobileY = Math.max(88, Math.min(160, Math.round(vh * 0.18)));
+      Tawk_API.customStyle = {
+        visibility: {
+          desktop: { position: 'br', xOffset: 20, yOffset: desktopY },
+          mobile: { position: 'br', xOffset: 16, yOffset: mobileY }
+        }
+      };
+
+      var loaded = false;
+      function loadTawk() {
+        if (loaded) return;
+        loaded = true;
+        var s1 = document.createElement("script"), s0 = document.getElementsByTagName("script")[0];
+        s1.async = true;
+        s1.src = 'https://embed.tawk.to/6b18d3a1d2407843c541a6f6/1k9cflbu5';
+        s1.charset = 'UTF-8';
+        s1.setAttribute('crossorigin', '*');
+        s0.parentNode.insertBefore(s1, s0);
+      }
+
+      if (document.body && document.body.classList.contains('ready')) {
+        loadTawk();
+      } else {
+        window.addEventListener('intro:ready', loadTawk, { once: true });
+        window.setTimeout(loadTawk, 3500);
+      }
+    })();
+  </script>
 </body>
 
 </html>
