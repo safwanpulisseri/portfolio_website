@@ -1,0 +1,37 @@
+# Safwan Pulisseri — Mobile App, Full-Stack & Software Developer
+
+> Safwan Pulisseri is a Software Developer based in Calicut (Kozhikode), Kerala, India, specializing in Flutter, native Android (Kotlin/Java), native iOS (Swift), React Native, Full-Stack MERN (MongoDB, Express, React.js, Node.js), AI Automations, offline-first POS applications, and ONDC network API integrations. Available for full-time opportunities, remote engineering, and freelance/contract consulting across Kerala (Calicut, Kochi), Bengaluru, Hyderabad, Pan-India, Dubai / UAE, and worldwide.
+
+## Canonical Profile
+- Website: https://safwanpulisseri.vercel.app/
+- Location (Physical Base): Calicut (Kozhikode), Kerala, India
+- Service & Collaboration Reach: Kerala (Calicut, Kochi), India (Bengaluru, Hyderabad), UAE (Dubai), and Remote Worldwide
+- Email: safwanpulisseri123@gmail.com
+- Phone / WhatsApp: +91 7902337447
+- LinkedIn: https://www.linkedin.com/in/safwan-pulisseri-6a6071281
+- GitHub: https://github.com/safwanpulisseri
+- Instagram: https://instagram.com/safwan_pulisseri
+- Education: Bachelor of Arts, Farook College, University of Calicut
+
+## Core Engineering Expertise
+- **Mobile App Development:** Flutter & Dart (BLoC, Riverpod, GetX, Provider), Native Android (Kotlin / Java), Native iOS (Swift / Xcode), React Native, Clean Architecture, MVC, Firebase, Apple App Store & Google Play Store deployment.
+- **Full-Stack Web & Backend:** Node.js, Express.js, MongoDB, React.js (MERN Stack), REST APIs, WebSocket real-time communication, MQTT protocol, transaction monitoring & reconciliation dashboards.
+- **POS & Payment Systems:** Offline-first transaction queueing, background sync under low-network connectivity, ONDC network API integrations, NFC/device SDK hardware integrations, Razorpay, Stripe, Easebuzz, GST-compliant billing.
+- **AI Automations:** Custom AI workflows, LLM integrations, and automated operational pipelines.
+
+## Verified Production Work
+- **Xplor App (AI-Powered Mobility):** Cross-platform mobile app for Kochi Metro ONDC ticketing and South India bus booking.
+  - Apple App Store: https://apps.apple.com/in/app/xplor-ai-powered-mobility/id6740231659
+  - Google Play Store: https://play.google.com/store/apps/details?id=com.xplor.xplor_user
+- **Xplor Ticket Machine (POS System):** Offline-first public transport POS ticketing application deployed on Govt. Kochi Metro Feeder Buses, integrating NFC/device hardware, ONDC APIs, local transaction queueing, and MQTT sync.
+- **Xplor Operations & Reconciliation Suite:** Full-stack React.js and Node.js operational monitoring and ONDC settlement reconciliation dashboard.
+- **Duxbe Business (ERP & Billing):** ERP-integrated GST billing mobile software featuring Razorpay payment gateway integration and real-time WebSocket synchronization.
+  - Apple App Store: https://apps.apple.com/us/app/duxbe-business/id6502827781
+  - Google Play Store: https://play.google.com/store/apps/details?id=com.hancod.duxbe.business
+- **TitaLive:** Live video and audio streaming chat room platform powered by real-time WebSocket communication.
+
+## Experience Timeline
+- **Software Developer — Xplor Rides Private Limited, India (2025 — Present):** Leading Xplor Ticket Machine POS development, ONDC ticketing integrations, offline-first payment sync, and React/Node.js reconciliation dashboards.
+- **Software Developer — Hancod Digital, Kerala, India (2024 — 2025):** Built Duxbe ERP billing software, TitaLive audio/video chat rooms, and Razorpay/WebSocket integrations.
+- **Software Developer — Brototype, Kerala, India (2023 — 2024):** Built Android, iOS, React Native, and Flutter applications, Easebuzz payment flows, complex animations, gamification, and memory optimization.
+- **Freelance Software Developer — Kerala, India (2021 — 2023):** Delivered 20+ fintech, mobile, full-stack, and AI automation applications with Stripe and Razorpay integrations.

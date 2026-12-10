@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://safwanpulisseri.vercel.app/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://safwanpulisseri.vercel.app/assets/img/safwan_latest.jpeg</image:loc>
+      <image:title>Safwan Pulisseri — Mobile App, Full-Stack &amp; Software Developer</image:title>
+      <image:caption>Portrait of Safwan Pulisseri, Software Developer based in Calicut, Kerala, India.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://safwanpulisseri.vercel.app/assets/img/safwan_cutout_bw.webp</image:loc>
+      <image:title>Safwan Pulisseri Portfolio Hero Portrait</image:title>
+    </image:image>
+  </url>
+</urlset>

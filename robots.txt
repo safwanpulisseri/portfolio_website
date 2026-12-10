@@ -1,0 +1,38 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /sections/
+Disallow: /form.html
+Disallow: /forms.css
+
+# AI Search & Answer Engine Crawlers (public portfolio discovery)
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /api/
+Disallow: /sections/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /api/
+Disallow: /sections/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+Disallow: /sections/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /api/
+Disallow: /sections/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /api/
+Disallow: /sections/
+
+User-agent: Google-Extended
+Allow: /
+
+Host: https://safwanpulisseri.vercel.app
+Sitemap: https://safwanpulisseri.vercel.app/sitemap.xml
