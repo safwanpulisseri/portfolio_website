@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Developer FAQ: Hiring, Offline POS, ONDC & App Delivery | Safwan Pulisseri</title>
+  <meta name="description" content="Direct answers on hiring Safwan Pulisseri, how offline-first Flutter POS works, ONDC mobility APIs, payment integrations, remote UAE/India overlap, and code ownership.">
+  <meta name="author" content="Safwan Pulisseri">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#EEEAE6">
+  <link rel="canonical" href="https://safwanpulisseri.vercel.app/faq" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Safwan Pulisseri">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:url" content="https://safwanpulisseri.vercel.app/faq">
+  <meta property="og:title" content="Developer FAQ: Hiring, Offline POS, ONDC & App Delivery | Safwan Pulisseri">
+  <meta property="og:description" content="Direct answers on hiring Safwan Pulisseri, how offline-first Flutter POS works, ONDC mobility APIs, payment integrations, remote UAE/India overlap, and code ownership.">
+  <meta property="og:image" content="https://safwanpulisseri.vercel.app/assets/img/safwan_latest.jpeg">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="1598">
+  <meta property="og:image:alt" content="Safwan Pulisseri — Mobile App, Full-Stack & Software Developer">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://safwanpulisseri.vercel.app/faq">
+  <meta name="twitter:title" content="Developer FAQ: Hiring, Offline POS, ONDC & App Delivery | Safwan Pulisseri">
+  <meta name="twitter:description" content="Direct answers on hiring Safwan Pulisseri, how offline-first Flutter POS works, ONDC mobility APIs, payment integrations, remote UAE/India overlap, and code ownership.">
+  <meta name="twitter:image" content="https://safwanpulisseri.vercel.app/assets/img/safwan_latest.jpeg">
+
+  <!-- Security -->
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; connect-src 'self' blob: https://api.web3forms.com;">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+
+  <link href="/assets/img/modern_favicon.png?v=3" rel="icon" type="image/png" sizes="640x640">
+  <link href="/assets/img/modern_favicon.png?v=3" rel="apple-touch-icon" sizes="640x640">
+  <link rel="preload" href="/assets/fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{if(localStorage.getItem('safwan-mode')==='dark'){document.documentElement.dataset.mode='dark';document.querySelector('meta[name=theme-color]')?.setAttribute('content','#1A1818');}}catch(e){}</script>
+  <link href="/assets/css/pages.css?v=1" rel="stylesheet">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://safwanpulisseri.vercel.app/faq#webpage",
+      "url": "https://safwanpulisseri.vercel.app/faq",
+      "name": "Developer FAQ: Hiring, Offline POS, ONDC & App Delivery | Safwan Pulisseri",
+      "description": "Direct answers on hiring Safwan Pulisseri, how offline-first Flutter POS works, ONDC mobility APIs, payment integrations, remote UAE/India overlap, and code ownership.",
+      "isPartOf": {
+        "@id": "https://safwanpulisseri.vercel.app/#website"
+      },
+      "about": {
+        "@id": "https://safwanpulisseri.vercel.app/#person"
+      },
+      "breadcrumb": {
+        "@id": "https://safwanpulisseri.vercel.app/faq#breadcrumb"
+      },
+      "datePublished": "2026-12-10",
+      "dateModified": "2026-12-10",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://safwanpulisseri.vercel.app/faq#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://safwanpulisseri.vercel.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "FAQ",
+          "item": "https://safwanpulisseri.vercel.app/faq"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="pg-hdr">
+    <div class="shell pg-hdr__in">
+      <a class="pg-brand" href="/">
+        <svg aria-hidden="true" viewBox="0 0 48 48" fill="currentColor"><path d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z"/></svg>
+        <span>Safwan Pulisseri</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="pg-nav">
+          <li><a href="/">Portfolio</a></li>
+          <li><a href="/services">Services</a></li>
+          <li><a href="/projects/xplor-ticket-machine-pos">Case Studies</a></li>
+          <li><a href="/locations/kerala">Locations</a></li>
+          <li><a href="/experience">Experience</a></li>
+          <li><a href="/faq" aria-current="page">FAQ</a></li>
+          <li><a href="/blog">Notes</a></li>
+        </ul>
+      </nav>
+      <div class="pg-actions">
+        <button class="pg-chip" id="pgThemeToggle" type="button" aria-pressed="false">Dark mode</button>
+        <a class="pg-chip pg-chip--pri" href="mailto:safwanpulisseri123@gmail.com">Contact</a>
+        <button class="pg-chip pg-menu-btn" id="pgMenuBtn" type="button" aria-expanded="false" aria-controls="pgDrawer">Menu</button>
+      </div>
+    </div>
+    <nav class="pg-drawer" id="pgDrawer" aria-label="Mobile menu" hidden>
+      <ul>
+        <li><a href="/">Interactive Portfolio Home</a></li>
+        <li><a href="/services">All Services &amp; Directory</a></li>
+        <li><a href="/projects/xplor-ticket-machine-pos">Case Studies</a></li>
+        <li><a href="/locations/kerala">Kerala &amp; Remote Locations</a></li>
+        <li><a href="/experience">Experience &amp; Track Record</a></li>
+        <li><a href="/faq">Technical &amp; Hiring FAQ</a></li>
+        <li><a href="/blog">Engineering Notes</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="pg-hero">
+      <div class="shell">
+        <ol class="pg-crumb" aria-label="Breadcrumb">
+          <li><a href="/">Home</a><span aria-hidden="true">/</span></li>
+          <li aria-current="page">FAQ</li>
+        </ol>
+        <p class="pg-eyebrow">Answer Hub (AEO)</p>
+        <h1 class="pg-h1">Frequently Asked Technical & Hiring Questions</h1>
+        <p class="pg-lead">Clear, factual answers for recruiters, startup founders, and engineering teams evaluating collaboration on mobile apps, full-stack platforms, and POS software.</p>
+        <div class="pg-meta">
+          <span class="pg-tag">Hiring & Process</span>
+        <span class="pg-tag">Offline-First POS</span>
+        <span class="pg-tag">ONDC APIs</span>
+        <span class="pg-tag">Code Ownership</span>
+        </div>
+        <div class="pg-cta-row">
+          <a class="pg-btn pg-btn--pri" href="mailto:safwanpulisseri123@gmail.com?subject=Question%20from%20Portfolio%20FAQ">Discuss Your Project &rarr;</a>
+          <a class="pg-btn pg-btn--sec" href="https://wa.me/917902337447" target="_blank" rel="noopener noreferrer">WhatsApp (+91 7902337447) &#8599;</a>
+          <a class="pg-btn pg-btn--sec" href="/">Interactive Portfolio</a>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="pg-sec">
+      <div class="shell">
+        <h2>Hiring, Location &amp; Collaboration</h2>
+        <div class="pg-faq">
+          <details open>
+            <summary>Where is Safwan Pulisseri based and where do you work?</summary>
+            <p>I am physically based in Calicut (Kozhikode), Kerala, India, with production mobility work deployed in Kochi (Govt. Kochi Metro Feeder Buses). I collaborate on-site/remotely across Kerala, remotely or via relocation across Bengaluru, Hyderabad, and Pan-India, and remotely with clients in Dubai / UAE and worldwide.</p>
+          </details>
+          <details>
+            <summary>Are you available for both full-time engineering roles and freelance contracts?</summary>
+            <p>Yes—reach out directly by email (safwanpulisseri123@gmail.com), LinkedIn, or WhatsApp (+91 7902337447) to discuss product engineering roles, dedicated MVP contracts, or technical consulting.</p>
+          </details>
+          <details>
+            <summary>Do clients receive 100% ownership of source code and Store accounts?</summary>
+            <p>Yes. For contract projects, all Git repositories, Apple App Store / Google Play deployments, and backend environment configurations belong 100% to the client from day one.</p>
+          </details>
+        </div>
+
+        <h2 style="margin-top:2.5rem">Technical Architecture, POS &amp; ONDC</h2>
+        <div class="pg-faq">
+          <details>
+            <summary>How do offline-first Flutter POS apps avoid losing transactions without internet?</summary>
+            <p>Transactions are persisted locally first using an atomic queue (e.g., SQLite/Hive) tagged with deterministic idempotency keys and printed/confirmed instantly. A background connectivity listener and reconciliation worker sync queued records safely once 4G/Wi-Fi resumes, preventing double billing.</p>
+          </details>
+          <details>
+            <summary>Can a single Flutter codebase integrate native POS hardware like NFC or thermal printers?</summary>
+            <p>Yes. Using Flutter MethodChannels/EventChannels backed by native Android (Kotlin/Java) or iOS (Swift) modules, the UI stays unified in Dart while hardware SDKs run cleanly at native speed.</p>
+          </details>
+          <details>
+            <summary>Do you build the backend API and web dashboard too, or only the mobile app?</summary>
+            <p>I engineer both sides—Flutter/React Native/Native mobile apps plus Node.js/Express/MongoDB APIs, React.js operational reconciliation dashboards, and AI workflow automations.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="pg-sec">
+      <div class="shell">
+        <div class="pg-cta-box">
+          <div>
+            <h2>Need an experienced engineer to ship your product?</h2>
+            <p>Based in Calicut, Kerala (IST) and collaborating remotely across India, Dubai / UAE, and worldwide. Reach out directly for full-time roles or contract architecture and delivery.</p>
+          </div>
+          <div class="pg-cta-row" style="margin-top:0">
+            <a class="pg-btn pg-btn--pri" href="mailto:safwanpulisseri123@gmail.com">safwanpulisseri123@gmail.com</a>
+            <a class="pg-btn pg-btn--sec" href="/hire-freelance-developer">Engagement Guide</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pg-ft">
+    <div class="shell">
+      <div class="pg-ft__grid">
+        <div>
+          <h3>Services</h3>
+          <ul>
+            <li><a href="/services">All Services Directory</a></li>
+            <li><a href="/services/flutter-app-development">Flutter &amp; Mobile Apps</a></li>
+            <li><a href="/services/pos-payment-systems">POS &amp; ONDC Payments</a></li>
+            <li><a href="/services/full-stack-ai-automations">Full-Stack &amp; AI Automations</a></li>
+            <li><a href="/hire-freelance-developer">Hire Freelance Developer</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Case Studies &amp; Stack</h3>
+          <ul>
+            <li><a href="/projects/xplor-ticket-machine-pos">Xplor Ticket Machine POS</a></li>
+            <li><a href="/projects/xplor-app">Xplor Mobility App</a></li>
+            <li><a href="/projects/duxbe-business">Duxbe Business ERP</a></li>
+            <li><a href="/tech/flutter-react-native-mern">Engineering Tech Stack</a></li>
+            <li><a href="/industries/transit-retail-fintech">Transit, Retail &amp; FinTech</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Locations &amp; Profile</h3>
+          <ul>
+            <li><a href="/locations/kerala">Kerala (Calicut &amp; Kochi)</a></li>
+            <li><a href="/locations/bengaluru">Bengaluru (Remote / Relocate)</a></li>
+            <li><a href="/locations/hyderabad">Hyderabad (Remote / Relocate)</a></li>
+            <li><a href="/locations/dubai-uae">Dubai &amp; UAE (Remote)</a></li>
+            <li><a href="/experience">Experience &amp; Track Record</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Resources &amp; Connect</h3>
+          <ul>
+            <li><a href="/faq">Technical &amp; Hiring FAQ</a></li>
+            <li><a href="/blog">Engineering Notes</a></li>
+            <li><a href="https://www.linkedin.com/in/safwan-pulisseri-6a6071281" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a></li>
+            <li><a href="https://github.com/safwanpulisseri" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a></li>
+            <li><a href="mailto:safwanpulisseri123@gmail.com">Email Safwan</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pg-ft__bot">
+        <span>&copy; 2026 Safwan Pulisseri. Calicut, Kerala, India.</span>
+        <a href="/">Back to Interactive Portfolio &rarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/pages.js?v=1" defer></script>
+  <script src="/assets/js/telemetry.js?v=1" defer></script>
+</body>
+</html>

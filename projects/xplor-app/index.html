@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Case Study: Xplor Mobility App (ONDC & Bus Ticketing) | Safwan Pulisseri</title>
+  <meta name="description" content="Cross-platform consumer mobility application enabling Kochi Metro train booking via ONDC and private bus ticketing across South India on iOS and Android.">
+  <meta name="author" content="Safwan Pulisseri">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#EEEAE6">
+  <link rel="canonical" href="https://safwanpulisseri.vercel.app/projects/xplor-app" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Safwan Pulisseri">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:url" content="https://safwanpulisseri.vercel.app/projects/xplor-app">
+  <meta property="og:title" content="Case Study: Xplor Mobility App (ONDC & Bus Ticketing) | Safwan Pulisseri">
+  <meta property="og:description" content="Cross-platform consumer mobility application enabling Kochi Metro train booking via ONDC and private bus ticketing across South India on iOS and Android.">
+  <meta property="og:image" content="https://safwanpulisseri.vercel.app/assets/img/safwan_latest.jpeg">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="1598">
+  <meta property="og:image:alt" content="Safwan Pulisseri — Mobile App, Full-Stack & Software Developer">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://safwanpulisseri.vercel.app/projects/xplor-app">
+  <meta name="twitter:title" content="Case Study: Xplor Mobility App (ONDC & Bus Ticketing) | Safwan Pulisseri">
+  <meta name="twitter:description" content="Cross-platform consumer mobility application enabling Kochi Metro train booking via ONDC and private bus ticketing across South India on iOS and Android.">
+  <meta name="twitter:image" content="https://safwanpulisseri.vercel.app/assets/img/safwan_latest.jpeg">
+
+  <!-- Security -->
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; connect-src 'self' blob: https://api.web3forms.com;">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+
+  <link href="/assets/img/modern_favicon.png?v=3" rel="icon" type="image/png" sizes="640x640">
+  <link href="/assets/img/modern_favicon.png?v=3" rel="apple-touch-icon" sizes="640x640">
+  <link rel="preload" href="/assets/fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{if(localStorage.getItem('safwan-mode')==='dark'){document.documentElement.dataset.mode='dark';document.querySelector('meta[name=theme-color]')?.setAttribute('content','#1A1818');}}catch(e){}</script>
+  <link href="/assets/css/pages.css?v=1" rel="stylesheet">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://safwanpulisseri.vercel.app/projects/xplor-app#webpage",
+      "url": "https://safwanpulisseri.vercel.app/projects/xplor-app",
+      "name": "Case Study: Xplor Mobility App (ONDC & Bus Ticketing) | Safwan Pulisseri",
+      "description": "Cross-platform consumer mobility application enabling Kochi Metro train booking via ONDC and private bus ticketing across South India on iOS and Android.",
+      "isPartOf": {
+        "@id": "https://safwanpulisseri.vercel.app/#website"
+      },
+      "about": {
+        "@id": "https://safwanpulisseri.vercel.app/#person"
+      },
+      "breadcrumb": {
+        "@id": "https://safwanpulisseri.vercel.app/projects/xplor-app#breadcrumb"
+      },
+      "datePublished": "2026-12-10",
+      "dateModified": "2026-12-10",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://safwanpulisseri.vercel.app/projects/xplor-app#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://safwanpulisseri.vercel.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Services",
+          "item": "https://safwanpulisseri.vercel.app/services"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Xplor Mobility App",
+          "item": "https://safwanpulisseri.vercel.app/projects/xplor-app"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://safwanpulisseri.vercel.app/#app-xplor",
+      "name": "Xplor - AI Powered Mobility",
+      "operatingSystem": "Android, iOS",
+      "applicationCategory": "TravelApplication",
+      "installUrl": [
+        "https://apps.apple.com/in/app/xplor-ai-powered-mobility/id6740231659",
+        "https://play.google.com/store/apps/details?id=com.xplor.xplor_user"
+      ],
+      "author": {
+        "@id": "https://safwanpulisseri.vercel.app/#person"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="pg-hdr">
+    <div class="shell pg-hdr__in">
+      <a class="pg-brand" href="/">
+        <svg aria-hidden="true" viewBox="0 0 48 48" fill="currentColor"><path d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z"/></svg>
+        <span>Safwan Pulisseri</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="pg-nav">
+          <li><a href="/">Portfolio</a></li>
+          <li><a href="/services">Services</a></li>
+          <li><a href="/projects/xplor-ticket-machine-pos" aria-current="page">Case Studies</a></li>
+          <li><a href="/locations/kerala">Locations</a></li>
+          <li><a href="/experience">Experience</a></li>
+          <li><a href="/faq">FAQ</a></li>
+          <li><a href="/blog">Notes</a></li>
+        </ul>
+      </nav>
+      <div class="pg-actions">
+        <button class="pg-chip" id="pgThemeToggle" type="button" aria-pressed="false">Dark mode</button>
+        <a class="pg-chip pg-chip--pri" href="mailto:safwanpulisseri123@gmail.com">Contact</a>
+        <button class="pg-chip pg-menu-btn" id="pgMenuBtn" type="button" aria-expanded="false" aria-controls="pgDrawer">Menu</button>
+      </div>
+    </div>
+    <nav class="pg-drawer" id="pgDrawer" aria-label="Mobile menu" hidden>
+      <ul>
+        <li><a href="/">Interactive Portfolio Home</a></li>
+        <li><a href="/services">All Services &amp; Directory</a></li>
+        <li><a href="/projects/xplor-ticket-machine-pos">Case Studies</a></li>
+        <li><a href="/locations/kerala">Kerala &amp; Remote Locations</a></li>
+        <li><a href="/experience">Experience &amp; Track Record</a></li>
+        <li><a href="/faq">Technical &amp; Hiring FAQ</a></li>
+        <li><a href="/blog">Engineering Notes</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="pg-hero">
+      <div class="shell">
+        <ol class="pg-crumb" aria-label="Breadcrumb">
+          <li><a href="/">Home</a><span aria-hidden="true">/</span></li>
+          <li><a href="/services">Services</a><span aria-hidden="true">/</span></li>
+          <li aria-current="page">Xplor Mobility App</li>
+        </ol>
+        <p class="pg-eyebrow">Case Study · Consumer Mobility</p>
+        <h1 class="pg-h1">Xplor Mobility App (Kochi Metro ONDC & Bus Ticketing)</h1>
+        <p class="pg-lead">Cross-platform iOS and Android mobility application powering ONDC-enabled Kochi Metro ticket booking and South India private bus reservations with real-time journey updates.</p>
+        <div class="pg-meta">
+          <span class="pg-tag">Apple App Store Live</span>
+        <span class="pg-tag">Google Play Store Live</span>
+        <span class="pg-tag">Flutter</span>
+        <span class="pg-tag">ONDC API</span>
+        <span class="pg-tag">MQTT</span>
+        </div>
+        <div class="pg-cta-row">
+          <a class="pg-btn pg-btn--pri" href="mailto:safwanpulisseri123@gmail.com?subject=Xplor%20Mobility%20Case%20Study">Discuss Your Project &rarr;</a>
+          <a class="pg-btn pg-btn--sec" href="https://wa.me/917902337447" target="_blank" rel="noopener noreferrer">WhatsApp (+91 7902337447) &#8599;</a>
+          <a class="pg-btn pg-btn--sec" href="/">Interactive Portfolio</a>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="pg-sec">
+      <div class="shell pg-prose">
+        <h2>Scope &amp; Live Store Releases</h2>
+        <p>Xplor brings unified commuter ticket discovery, live tracking, and standardized digital commerce into one clean cross-platform interface for both Kochi Metro commuters and intercity private bus travelers across South India.</p>
+        <div class="pg-cta-row">
+          <a class="pg-btn pg-btn--pri" href="https://apps.apple.com/in/app/xplor-ai-powered-mobility/id6740231659" target="_blank" rel="noopener noreferrer">View on Apple App Store &#8599;</a>
+          <a class="pg-btn pg-btn--sec" href="https://play.google.com/store/apps/details?id=com.xplor.xplor_user" target="_blank" rel="noopener noreferrer">View on Google Play Store &#8599;</a>
+        </div>
+        <h3 style="margin-top:1.75rem">Technical Highlights</h3>
+        <ul>
+          <li>ONDC mobility network API workflows for standardized search, selection, init, and ticket confirmation.</li>
+          <li>Real-time status synchronization combining REST polling resilience with MQTT messaging.</li>
+          <li>Clean modular mobile architecture optimized for fast checkout under variable mobile connectivity.</li>
+        </ul>
+      </div>
+    </section>
+
+
+    <section class="pg-sec">
+      <div class="shell">
+        <div class="pg-cta-box">
+          <div>
+            <h2>Need an experienced engineer to ship your product?</h2>
+            <p>Based in Calicut, Kerala (IST) and collaborating remotely across India, Dubai / UAE, and worldwide. Reach out directly for full-time roles or contract architecture and delivery.</p>
+          </div>
+          <div class="pg-cta-row" style="margin-top:0">
+            <a class="pg-btn pg-btn--pri" href="mailto:safwanpulisseri123@gmail.com">safwanpulisseri123@gmail.com</a>
+            <a class="pg-btn pg-btn--sec" href="/hire-freelance-developer">Engagement Guide</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pg-ft">
+    <div class="shell">
+      <div class="pg-ft__grid">
+        <div>
+          <h3>Services</h3>
+          <ul>
+            <li><a href="/services">All Services Directory</a></li>
+            <li><a href="/services/flutter-app-development">Flutter &amp; Mobile Apps</a></li>
+            <li><a href="/services/pos-payment-systems">POS &amp; ONDC Payments</a></li>
+            <li><a href="/services/full-stack-ai-automations">Full-Stack &amp; AI Automations</a></li>
+            <li><a href="/hire-freelance-developer">Hire Freelance Developer</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Case Studies &amp; Stack</h3>
+          <ul>
+            <li><a href="/projects/xplor-ticket-machine-pos">Xplor Ticket Machine POS</a></li>
+            <li><a href="/projects/xplor-app">Xplor Mobility App</a></li>
+            <li><a href="/projects/duxbe-business">Duxbe Business ERP</a></li>
+            <li><a href="/tech/flutter-react-native-mern">Engineering Tech Stack</a></li>
+            <li><a href="/industries/transit-retail-fintech">Transit, Retail &amp; FinTech</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Locations &amp; Profile</h3>
+          <ul>
+            <li><a href="/locations/kerala">Kerala (Calicut &amp; Kochi)</a></li>
+            <li><a href="/locations/bengaluru">Bengaluru (Remote / Relocate)</a></li>
+            <li><a href="/locations/hyderabad">Hyderabad (Remote / Relocate)</a></li>
+            <li><a href="/locations/dubai-uae">Dubai &amp; UAE (Remote)</a></li>
+            <li><a href="/experience">Experience &amp; Track Record</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Resources &amp; Connect</h3>
+          <ul>
+            <li><a href="/faq">Technical &amp; Hiring FAQ</a></li>
+            <li><a href="/blog">Engineering Notes</a></li>
+            <li><a href="https://www.linkedin.com/in/safwan-pulisseri-6a6071281" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a></li>
+            <li><a href="https://github.com/safwanpulisseri" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a></li>
+            <li><a href="mailto:safwanpulisseri123@gmail.com">Email Safwan</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pg-ft__bot">
+        <span>&copy; 2026 Safwan Pulisseri. Calicut, Kerala, India.</span>
+        <a href="/">Back to Interactive Portfolio &rarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/pages.js?v=1" defer></script>
+  <script src="/assets/js/telemetry.js?v=1" defer></script>
+</body>
+</html>
